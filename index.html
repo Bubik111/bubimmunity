@@ -1,407 +1,399 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pusat Info HIV/AIDS & NAPSZA</title>
-    
-    <!-- Memuat Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Memuat Google Font (Inter) -->
+    <title>InfoSehat+ | Pusat Info &amp; Data HIV/AIDS &amp; NAPSZA (Indonesia, Kalsel, Tanah Bumbu &amp; Kusan Hilir)</title>
+
+    <!-- Google Fonts: Newsreader + Inter (Verdigris / Mode Dewasa) & Nunito + Quicksand (Duolingo / Mode Anak) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
-    <!-- Kustom CSS untuk Animasi dan Gaya -->
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Nunito:wght@700;800&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
 
-            /* Background gradient baru */
-            background: linear-gradient(to bottom, #d1f0ff 0%, #e8f8e7 100%);
-            background-attachment: fixed;
-        }
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles/tokens.css">
+    <link rel="stylesheet" href="styles/main.css">
 
-        /* 1. Animasi untuk Accordion (Info Buka-Tutup) */
-        .accordion-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease-out;
-        }
-
-        /* 2. Animasi untuk Elemen yang Muncul Saat Scroll */
-        .animate-on-scroll {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-        }
-
-        .animate-on-scroll.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* 3. Animasi 'Pulse' Halus untuk Judul Hero */
-        @keyframes subtle-pulse {
-            0%, 100% {
-                opacity: 1;
-            }
-            50% {
-                opacity: 0.9;
-            }
-        }
-        .hero-title-pulse {
-            animation: subtle-pulse 3s infinite;
-        }
-
-        /* 4. Animasi untuk Ikon Accordion */
-        .accordion-icon {
-            transition: transform 0.3s ease;
-        }
-        .accordion-button.active .accordion-icon {
-            transform: rotate(180deg);
-        }
-        
-        /* 5. Gradient Teks untuk Judul */
-        .text-gradient {
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-        }
-
-        /* 6. Background Overlay dengan Ilustrasi Virus HIV */
-        .virus-bg-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            opacity: 0.05;
-            background-image: url('data:image/svg+xml;charset=UTF-8,%3csvg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3e%3ccircle cx="50" cy="50" r="45" fill="%23ef4444"/%3e%3ccircle cx="50" cy="50" r="30" fill="%23dc2626"/%3e%3cpath d="M50 5 L55 15 L45 15 Z" fill="%23b91c1c"/%3e%3cpath d="M50 95 L55 85 L45 85 Z" fill="%23b91c1c"/%3e%3cpath d="M5 50 L15 55 L15 45 Z" fill="%23b91c1c"/%3e%3cpath d="M95 50 L85 55 L85 45 Z" fill="%23b91c1c"/%3e%3c/svg%3e');
-            background-size: 150px;
-            background-repeat: repeat;
-            animation: virus-float 30s linear infinite;
-            z-index: -1;
-        }
-
-        @keyframes virus-float {
-            0% { background-position: 0% 0%; }
-            100% { background-position: 100% 100%; }
-        }
-
-        /* Mode Anak Styling */
-        body.kids-mode {
-            background: linear-gradient(to bottom, #c0e8f9 0%, #e0f8de 100%);
-            background-attachment: fixed;
-        }
-
-        .kids-mode .hero-title-pulse {
-            animation: none;
-            color: #0d88b4 !important;
-        }
-        
-        .kids-mode .text-gradient {
-            background-image: linear-gradient(to right, #60a5fa, #3b82f6);
-        }
-
-        .kids-mode .virus-bg-overlay {
-            opacity: 0.08;
-            background-size: 100px;
-            animation: virus-spin 20s linear infinite;
-        }
-
-        @keyframes virus-spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-    </style>
+    <!-- Scripts (all deferred so nothing blocks first paint) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="scripts/data.js" defer></script>
+    <script src="scripts/kids-content.js" defer></script>
+    <script src="scripts/charts.js" defer></script>
+    <script src="scripts/main.js" defer></script>
 </head>
-<body class="bg-gray-50 text-gray-800 antialiased">
-
-    <!-- Background Overlay Virus HIV -->
-    <div class="virus-bg-overlay"></div>
+<body>
+    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
 
     <!-- Header / Navigasi -->
-    <header class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md shadow-sm border-b border-gray-200">
-        <nav class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
-                <!-- Logo -->
-                <a href="#home" class="flex-shrink-0 flex items-center">
-                    <span class="text-2xl font-bold text-transparent bg-gradient-to-r from-cyan-500 to-blue-600 text-gradient">InfoSehat+</span>
+    <header class="site-header">
+        <nav class="container" aria-label="Navigasi utama">
+            <div class="nav-bar">
+                <a href="#home" class="brand-link">
+                    <span class="brand-wordmark">InfoSehat+</span>
+                    <span class="brand-region">Kalsel &amp; Kusan Hilir</span>
                 </a>
 
-                <!-- Menu + Tombol Mode Anak + Hamburger -->
-                <div class="flex items-center space-x-2 sm:space-x-4">
-                    <!-- Menu Desktop -->
-                    <div class="hidden sm:flex sm:space-x-8 items-center">
-                        <a href="#home" class="inline-flex items-center px-1 pt-1 border-b-2 border-blue-500 text-sm font-medium text-gray-900">Beranda</a>
-                        <a href="#hiv" class="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">HIV/AIDS</a>
-                        <a href="#napsza" class="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">NAPSZA</a>
-                        <a href="#bantuan" class="inline-flex items-center px-1 pt-1 border-b-2 border-transparent text-sm font-medium text-gray-500 hover:border-gray-300 hover:text-gray-700">Cari Bantuan</a>
+                <div class="nav-actions">
+                    <div class="desktop-nav">
+                        <a href="#home" data-nav-link="home" class="nav-link is-active" aria-current="location">Beranda</a>
+                        <a href="#data" data-nav-link="data" class="nav-link">Data &amp; Grafik</a>
+                        <a href="#hiv" data-nav-link="hiv" class="nav-link">HIV/AIDS</a>
+                        <a href="#napsza" data-nav-link="napsza" class="nav-link">NAPSZA</a>
+                        <a href="#bantuan" data-nav-link="bantuan" class="nav-link">Cari Bantuan</a>
                     </div>
 
-                    <!-- Tombol Mode Anak: SELALU TAMPIL -->
                     <button
                         id="kidsModeToggle"
-                        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-blue-700 bg-blue-100 hover:bg-blue-200 transition duration-300"
+                        type="button"
+                        aria-pressed="false"
+                        class="mode-toggle-btn"
                     >
                         Mode Anak
                     </button>
 
-                    <!-- Tombol Menu Mobile (masih dummy / opsional untuk diisi JS menu) -->
                     <button
-                        class="sm:hidden inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500"
-                        aria-label="Buka menu"
+                        id="mobileMenuButton"
+                        type="button"
+                        aria-label="Buka menu navigasi"
+                        aria-expanded="false"
+                        aria-controls="mobileMenu"
+                        class="mobile-menu-btn"
                     >
-                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                        <svg id="mobileMenuIconOpen" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <line x1="3" y1="12" x2="21" y2="12"></line>
+                            <line x1="3" y1="18" x2="21" y2="18"></line>
+                        </svg>
+                        <svg id="mobileMenuIconClose" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
                         </svg>
                     </button>
                 </div>
             </div>
+
+            <div id="mobileMenu" class="mobile-drawer">
+                <a href="#home" data-nav-link="home" class="mobile-nav-link is-active" aria-current="location">Beranda</a>
+                <a href="#data" data-nav-link="data" class="mobile-nav-link">Data &amp; Grafik</a>
+                <a href="#hiv" data-nav-link="hiv" class="mobile-nav-link">HIV/AIDS</a>
+                <a href="#napsza" data-nav-link="napsza" class="mobile-nav-link">NAPSZA</a>
+                <a href="#bantuan" data-nav-link="bantuan" class="mobile-nav-link">Cari Bantuan</a>
+            </div>
         </nav>
     </header>
 
-    <!-- Konten Utama -->
-    <main>
+    <main id="main-content">
         <!-- 1. Hero Section -->
-        <section id="home" class="relative overflow-hidden">
-            <!-- Latar Belakang Taman Kartun SVG -->
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full" style="z-index: 0;">
-                <defs>
-                    <!-- Gradasi Langit -->
-                    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" style="stop-color:#abdcff; stop-opacity:1" />
-                        <stop offset="70%" style="stop-color:#d1f0ff; stop-opacity:1" />
-                    </linearGradient>
-                    <!-- Matahari Halus -->
-                    <radialGradient id="sun" cx="80%" cy="20%" r="40%">
-                        <stop offset="0%" style="stop-color:rgba(255, 253, 224, 0.9);" />
-                        <stop offset="100%" style="stop-color:rgba(255, 253, 224, 0);" />
-                    </radialGradient>
-                    <!-- Gradasi Bukit 1 -->
-                    <linearGradient id="hill1" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" style="stop-color:#76c893;" />
-                        <stop offset="100%" style="stop-color:#52b69a;" />
-                    </linearGradient>
-                    <!-- Gradasi Bukit 2 -->
-                    <linearGradient id="hill2" x1="0%" y1="0%" x2="0%" y2="100%">
-                        <stop offset="0%" style="stop-color:#46a094;" />
-                        <stop offset="100%" style="stop-color:#348a7b;" />
-                    </linearGradient>
-                </defs>
-                <!-- Gambar Langit -->
-                <rect width="100" height="100" fill="url(#sky)" />
-                <!-- Gambar Matahari -->
-                <rect width="100" height="100" fill="url(#sun)" />
-                <!-- Gambar Perbukitan -->
-                <path d="M-5 80 Q 25 60, 50 80 T 100 75 L 105 105 L -5 105 Z" fill="url(#hill1)" opacity="0.8" />
-                <path d="M-5 85 Q 35 70, 60 85 T 105 80 L 105 105 L -5 105 Z" fill="url(#hill2)" />
-            </svg>
-
-            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 sm:pt-32 sm:pb-24">
-                <div class="text-center">
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gray-900 hero-title-pulse">
-                        <span class="block">
-                            Memahami
-                            <span class="text-transparent bg-gradient-to-r from-red-500 to-pink-600 text-gradient">HIV/AIDS</span>
-                        </span>
-                        <span class="block">
-                            &amp;
-                            <span class="text-transparent bg-gradient-to-r from-indigo-500 to-purple-600 text-gradient">NAPSZA</span>
-                        </span>
-                    </h1>
-                    <p
-                        class="mt-4 sm:mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-gray-600"
-                        data-adult-text="Informasi yang jelas, empatik, dan terpercaya untuk semua usia. Mari peduli, mari pahami."
-                        data-kids-text="Yuk, kita belajar bareng tentang 'Hacks' kesehatan dan 'musuh-musuh' tubuh kita biar tetap 'level up'!"
-                    >
-                        Informasi yang jelas, empatik, dan terpercaya untuk semua usia. Mari peduli, mari pahami.
-                    </p>
-                    <div class="mt-8 sm:mt-10 flex flex-wrap justify-center gap-4">
-                        <a href="#hiv" class="inline-block px-8 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transform hover:scale-105 transition duration-300 shadow-lg">
-                            Pelajari HIV/AIDS
-                        </a>
-                        <a href="#napsza" class="inline-block px-8 py-3 border border-transparent text-base font-medium rounded-md text-blue-700 bg-blue-100 hover:bg-blue-200 transform hover:scale-105 transition duration-300 shadow-lg">
-                            Kenali NAPSZA
-                        </a>
+        <section id="home" class="hero-section">
+            <div class="container">
+                <div class="hero-grid">
+                    <div>
+                        <h1 data-kids-key="heroTitle">Memahami HIV/AIDS &amp; NAPSZA dengan Tenang dan Jelas</h1>
+                        <p class="hero-location" data-kids-key="heroLocation">
+                            Cakupan data: Indonesia, Kalimantan Selatan, Kabupaten Tanah Bumbu, dan Kecamatan Kusan Hilir
+                        </p>
+                        <p class="hero-lead" data-kids-key="heroSubtitle">
+                            Panduan kesehatan yang jujur, empatik, dan mudah dipahami lengkap dengan data resmi dari tingkat nasional hingga Kecamatan Kusan Hilir.
+                        </p>
+                        <div class="btn-group">
+                            <a href="#data" data-kids-key="heroCtaData" class="btn btn-primary">Lihat Data Kusan Hilir &amp; Kalsel</a>
+                            <a href="#hiv" data-kids-key="heroCtaHiv" class="btn btn-secondary">Pelajari HIV/AIDS</a>
+                            <a href="#bantuan" data-kids-key="heroCtaHelp" class="btn btn-secondary">Temukan Layanan VCT</a>
+                        </div>
                     </div>
+
+                    <figure class="hero-media">
+                        <img
+                            src="assets/hero-wellness.jpg"
+                            alt="Taman hijau yang tenang dengan pepohonan rindang dan warga bersantai di bawah langit cerah"
+                            width="1024"
+                            height="682"
+                            fetchpriority="high"
+                            class="hero-img hero-img-adult"
+                        >
+                        <img
+                            src="assets/hero-kids.jpg"
+                            alt="Perbukitan hijau cerah dengan pegunungan dan langit biru yang segar"
+                            width="1024"
+                            height="682"
+                            fetchpriority="high"
+                            class="hero-img hero-img-kids"
+                        >
+                        <figcaption class="hero-caption" data-kids-key="heroCaption">
+                            Mode Dewasa (tenang &amp; fokus membaca). Gunakan tombol Mode Anak di kanan atas untuk tampilan belajar yang lebih santai bagi remaja dan anak.
+                        </figcaption>
+                    </figure>
                 </div>
             </div>
         </section>
 
-        <!-- 2. Seksi HIV/AIDS -->
-        <section id="hiv" class="py-16 sm:py-24">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center animate-on-scroll">
-                    <h2
-                        class="text-3xl sm:text-4xl font-extrabold text-gray-900"
-                        data-adult-text="Fakta Lengkap HIV/AIDS"
-                        data-kids-text="Mengenal 'Virus Gamer' HIV/AIDS"
-                    >
-                        Fakta Lengkap <span class="text-red-600">HIV/AIDS</span>
-                    </h2>
-                    <p
-                        class="mt-4 max-w-2xl mx-auto text-lg text-gray-600"
-                        data-adult-text="Mengetahui adalah langkah pertama untuk melindungi diri sendiri dan orang lain."
-                        data-kids-text="Yuk, kenalan sama virus HIV, biar kita tahu cara 'ngalahinnya' dan jaga 'HP' (Health Point) kita tetap penuh!"
-                    >
-                        Mengetahui adalah langkah pertama untuk melindungi diri sendiri dan orang lain.
+        <!-- 2. Seksi Data & Statistik -->
+        <section id="data" class="section-divider">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-kids-key="dataHeading">Peta Data Indonesia hingga Kecamatan Kusan Hilir (2021–2025)</h2>
+                    <p class="section-subtitle" data-kids-key="dataSubtitle">
+                        Angka resmi dari Kemenkes RI, Dinas Kesehatan Kalimantan Selatan, Open Data Kabupaten Tanah Bumbu, serta Polda &amp; BNNP Kalsel untuk memahami kondisi di sekitar kita tanpa stigma.
                     </p>
                 </div>
-                
-                <!-- Accordion untuk Info HIV -->
-                <div class="mt-12 max-w-3xl mx-auto space-y-4">
-                    <!-- Item 1 -->
-                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll" style="transition-delay: 100ms;">
-                        <button class="accordion-button w-full flex justify-between items-center text-left px-6 py-4">
-                            <span
-                                class="text-lg font-medium text-gray-800"
-                                data-adult-text="Apa itu HIV dan AIDS?"
-                                data-kids-text="Siapa Itu HIV &amp; AIDS? (Bukan Player Jago, tapi Virus!)"
-                            >Apa itu HIV dan AIDS?</span>
-                            <svg class="accordion-icon w-6 h-6 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="p-6 border-t border-gray-200 text-gray-700">
-                                <div
-                                    data-adult-text="<strong>HIV (Human Immunodeficiency Virus)</strong> adalah virus yang menyerang sistem kekebalan tubuh, khususnya sel CD4 (sel T), yang membantu tubuh melawan infeksi. <strong>AIDS (Acquired Immunodeficiency Syndrome)</strong> adalah kondisi stadium akhir dari infeksi HIV, di mana sistem kekebalan tubuh sudah sangat rusak sehingga rentan terhadap berbagai infeksi oportunistik dan kanker. Penting diingat: Seseorang yang terinfeksi HIV tidak otomatis berarti menderita AIDS. Dengan pengobatan yang tepat, banyak orang dengan HIV dapat hidup sehat dan tidak pernah sampai ke tahap AIDS."
-                                    data-kids-text="Bayangkan tubuh kita itu kayak game di Roblox. Ada karakter jagoan kita, yaitu sistem imun (daya tahan tubuh) yang siap lawan semua 'musuh' virus dan bakteri. Nah, <strong>HIV</strong> itu kayak 'virus komputer' jahat yang nyerang sistem imun kita, terutama 'player' penting bernama sel CD4. Kalau sistem imun kita rusak parah banget, nah itu baru namanya <strong>AIDS</strong>. Jadi, AIDS itu kayak 'game over' buat sistem imun kita. Tapi jangan takut! Walaupun kena HIV, bukan berarti langsung AIDS. Kalau minum 'potion' obat (namanya ARV) rutin, kita bisa tetap main game dengan 'HP' yang stabil dan hidup normal! HIV itu bukan akhir dari segalanya, kok."
-                                >
+
+                <!-- 4-Level Geographic KPI Strip -->
+                <div class="kpi-strip">
+                    <div class="kpi-cell">
+                        <div class="kpi-region">1. Indonesia (2025)</div>
+                        <div class="kpi-value">~564.000</div>
+                        <div class="kpi-label" data-kids-key="kpiIdTitle">Estimasi ODHIV Nasional</div>
+                        <p class="kpi-note" data-kids-key="kpiIdDesc">Kemenkes RI / SIHA: ~66% tahu status, 67% aktif ARV, dan 56% viral load tersupresi.</p>
+                    </div>
+
+                    <div class="kpi-cell">
+                        <div class="kpi-region">2. Kalimantan Selatan (2025)</div>
+                        <div class="kpi-value">632</div>
+                        <div class="kpi-label" data-kids-key="kpiKalselTitle">Kasus Baru HIV Provinsi</div>
+                        <p class="kpi-note" data-kids-key="kpiKalselDesc">Dinkes Kalsel (turun dari 690 di 2024). Polda Kalsel mengungkap 1.554 kasus narkoba &amp; 379,6 kg sabu.</p>
+                    </div>
+
+                    <div class="kpi-cell">
+                        <div class="kpi-region">3. Kab. Tanah Bumbu (2025)</div>
+                        <div class="kpi-value">57 HIV / 144 AIDS</div>
+                        <div class="kpi-label" data-kids-key="kpiTanbuTitle">Catatan Dinkes Tanah Bumbu</div>
+                        <p class="kpi-note" data-kids-key="kpiTanbuDesc">Peringkat 5 kasus baru HIV di Kalsel (48 kasus versi Dinkes Provinsi; 103 kasus IMS).</p>
+                    </div>
+
+                    <div class="kpi-cell kpi-cell--focus">
+                        <div class="kpi-region">4. Kec. Kusan Hilir (2025)</div>
+                        <div class="kpi-value">2 HIV / 40 AIDS</div>
+                        <div class="kpi-label" data-kids-key="kpiKusanTitle">Ditambah 24 Kasus IMS</div>
+                        <p class="kpi-note" data-kids-key="kpiKusanDesc">Open Data Tanbu: lokasi RSUD dr. H. Andi Abdurrahman Noor, catatan AIDS tertinggi di Tanah Bumbu.</p>
+                    </div>
+                </div>
+
+                <!-- Sorotan Kecamatan Kusan Hilir -->
+                <div class="spotlight-band">
+                    <div>
+                        <div class="spotlight-kicker">Sorotan Wilayah: Kecamatan Kusan Hilir (Pagatan &amp; Sekitarnya)</div>
+                        <h3 data-kids-key="spotlightTitle">Mengapa Data di Kusan Hilir Penting Dipahami Bersama?</h3>
+                        <div class="spotlight-body" data-kids-key="spotlightBody">
+                            <p>
+                                Berdasarkan Open Data Dinas Kesehatan Kabupaten Tanah Bumbu tahun 2025, <strong>Kecamatan Kusan Hilir</strong> mencatat <strong>2 kasus HIV</strong>, <strong>40 kasus AIDS</strong>, dan <strong>24 kasus Infeksi Menular Seksual (IMS)</strong>. Angka 40 kasus AIDS tersebut setara sekitar <strong>31,7%</strong> dari 126 kasus AIDS yang terpetakan di 12 kecamatan.
+                            </p>
+                            <p>
+                                <strong>Konteks layanan lokal:</strong> Kusan Hilir merupakan kawasan pesisir yang aktif sekaligus lokasi rumah sakit rujukan kabupaten (<strong>RSUD dr. H. Andi Abdurrahman Noor</strong> di Desa Sepunggur yang memiliki Klinik VCT dan Klinik Narkoba). Pencatatan yang tinggi menunjukkan warga mengakses pemeriksaan lebih dekat, bukan alasan untuk menjauhi siapa pun, melainkan pengingat pentingnya tes dini sebelum masuk fase AIDS.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="spotlight-metrics">
+                        <div class="metric-box">
+                            <div class="metric-num">2</div>
+                            <div class="metric-label" data-kids-key="pillHiv">Kasus HIV (2025)</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-num">40</div>
+                            <div class="metric-label" data-kids-key="pillAids">Kasus AIDS (2025)</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-num">24</div>
+                            <div class="metric-label" data-kids-key="pillIms">Kasus IMS (2025)</div>
+                        </div>
+                        <div class="metric-box">
+                            <div class="metric-num">~31,7%</div>
+                            <div class="metric-label" data-kids-key="pillShare">Porsi AIDS 12 Kec. Tanbu</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Grafik Interaktif Chart.js -->
+                <div class="charts-grid">
+                    <!-- Chart 1 -->
+                    <article class="chart-panel">
+                        <div class="chart-head">
+                            <div>
+                                <h3 class="chart-title" data-kids-key="chart1Title">Di Kecamatan Mana Kasus Terbanyak di Tanah Bumbu (2025)?</h3>
+                                <p class="chart-desc" data-kids-key="chart1Desc">Perbandingan 12 kecamatan (Open Data Dinkes Tanbu), dengan Kusan Hilir disorot di posisi teratas.</p>
+                            </div>
+                            <div class="segmented-control" role="group" aria-label="Tampilan grafik kecamatan Tanah Bumbu">
+                                <button type="button" id="btnKecHivAids" class="seg-btn" aria-pressed="true">HIV &amp; AIDS</button>
+                                <button type="button" id="btnKecWithIms" class="seg-btn" aria-pressed="false">+ Data IMS</button>
+                            </div>
+                        </div>
+                        <div class="chart-stage">
+                            <canvas id="chartTanbuKecamatan" role="img" aria-label="Grafik kasus HIV, AIDS, dan IMS per kecamatan di Kabupaten Tanah Bumbu tahun 2025"></canvas>
+                            <div id="statusChart1" class="chart-status" role="status" aria-live="polite">
+                                <span>Memuat grafik 12 kecamatan Kabupaten Tanah Bumbu...</span>
+                            </div>
+                        </div>
+                        <p class="chart-footnote">
+                            Jumlah 12 kecamatan terpetakan: 57 HIV dan 126 AIDS (total kabupaten: 57 HIV dan 144 AIDS termasuk pasien rujukan/luar wilayah). Sumber: Open Data Dinkes Kab. Tanah Bumbu.
+                        </p>
+                    </article>
+
+                    <!-- Chart 2 -->
+                    <article class="chart-panel">
+                        <div class="chart-head">
+                            <div>
+                                <h3 class="chart-title" data-kids-key="chart2Title">Bagaimana Tren HIV &amp; AIDS Tanah Bumbu (2021–2025)?</h3>
+                                <p class="chart-desc" data-kids-key="chart2Desc">Perkembangan penemuan kasus HIV dan pelaporan AIDS selama 5 tahun terakhir.</p>
+                            </div>
+                        </div>
+                        <div class="chart-stage">
+                            <canvas id="chartTanbuTrend" role="img" aria-label="Grafik tren tahunan kasus HIV dan AIDS di Kabupaten Tanah Bumbu dari 2021 hingga 2025"></canvas>
+                            <div id="statusChart2" class="chart-status" role="status" aria-live="polite">
+                                <span>Memuat grafik tren tahunan Tanah Bumbu...</span>
+                            </div>
+                        </div>
+                        <p class="chart-footnote" data-kids-key="chart2Note">
+                            <strong>Mengapa angka bisa meningkat?</strong> Perluasan skrining aktif (VCT) dan pencatatan faskes membuat kasus yang sebelumnya belum terdeteksi akhirnya tercatat sehingga pasien segera mendapat terapi ARV.
+                        </p>
+                    </article>
+
+                    <!-- Chart 3 -->
+                    <article class="chart-panel">
+                        <div class="chart-head">
+                            <div>
+                                <h3 class="chart-title" data-kids-key="chart3Title">Di Mana Posisi Tanah Bumbu di Kalimantan Selatan?</h3>
+                                <p class="chart-desc" data-kids-key="chart3Desc">Sebaran 632 kasus baru HIV di 13 Kab/Kota Kalsel (2025) dan tren 5 wilayah tertinggi.</p>
+                            </div>
+                            <div class="segmented-control" role="group" aria-label="Tampilan grafik Kalimantan Selatan">
+                                <button type="button" id="btnKalsel2025" class="seg-btn" aria-pressed="true">13 Kab/Kota</button>
+                                <button type="button" id="btnKalselTop5" class="seg-btn" aria-pressed="false">Tren 2023–25</button>
+                            </div>
+                        </div>
+                        <div class="chart-stage">
+                            <canvas id="chartKalsel" role="img" aria-label="Grafik kasus baru HIV di Provinsi Kalimantan Selatan"></canvas>
+                            <div id="statusChart3" class="chart-status" role="status" aria-live="polite">
+                                <span>Memuat grafik sebaran Kalimantan Selatan...</span>
+                            </div>
+                        </div>
+                        <p class="chart-footnote" id="chartKalselNote">
+                            Total kasus baru HIV Kalsel: 549 (2023), 690 (2024), dan 632 (2025). Tanah Bumbu berada di peringkat 5 dengan 48 kasus baru pada 2025. Sumber: Dinkes Provinsi Kalsel.
+                        </p>
+                    </article>
+
+                    <!-- Chart 4 -->
+                    <article class="chart-panel">
+                        <div class="chart-head">
+                            <div>
+                                <h3 class="chart-title" data-kids-key="chart4Title">Sejauh Mana Target HIV Nasional &amp; Penindakan NAPSZA Kalsel?</h3>
+                                <p class="chart-desc" data-kids-key="chart4Desc">Capaian kaskade 95-95-95 Kemenkes RI (2025) dan pengungkapan NAPSZA Polda Kalsel.</p>
+                            </div>
+                            <div class="segmented-control" role="group" aria-label="Tampilan grafik Indonesia dan NAPSZA Kalsel">
+                                <button type="button" id="btnViewCascade" class="seg-btn" aria-pressed="true">Kaskade HIV</button>
+                                <button type="button" id="btnViewNapsza" class="seg-btn" aria-pressed="false">NAPSZA Kalsel</button>
+                            </div>
+                        </div>
+                        <div class="chart-stage">
+                            <canvas id="chartNasionalNapsza" role="img" aria-label="Grafik kaskade HIV Indonesia 2025 dan kasus NAPSZA Kalimantan Selatan 2024-2025"></canvas>
+                            <div id="statusChart4" class="chart-status" role="status" aria-live="polite">
+                                <span>Memuat grafik kaskade HIV nasional &amp; NAPSZA Kalsel...</span>
+                            </div>
+                        </div>
+                        <p class="chart-footnote" id="chartNasionalNapszaNote">
+                            <strong>Kemenkes RI (2025):</strong> Dari estimasi ~564.000 ODHIV di Indonesia, sekitar 66% (63–68%) mengetahui statusnya, 67% di antaranya menjalani terapi ARV, dan sekitar 56% (55–56%) mencapai viral load tersupresi menuju target 95-95-95 tahun 2030.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Sumber Data & Catatan Metodologi -->
+                <div class="sources-block">
+                    <strong>Sumber Data &amp; Catatan Metodologi:</strong>
+                    <ul>
+                        <li><strong>Nasional (Indonesia):</strong> Kementerian Kesehatan RI / SIHA (2025): estimasi ~564.000 ODHIV dan capaian kaskade 95-95-95.</li>
+                        <li><strong>Provinsi (Kalimantan Selatan):</strong> Dinkes Provinsi Kalsel (kasus baru HIV 2023–2025), Polda Kalsel (1.743 kasus / 2.230 tersangka / 313,0 kg sabu di 2024; 1.554 kasus / 1.842 tersangka / 379,6 kg sabu di 2025), dan BNNP Kalsel (2.737 klien rehabilitasi di 2024; 24 LKN di 2025).</li>
+                        <li><strong>Kabupaten &amp; Kecamatan (Tanah Bumbu &amp; Kusan Hilir):</strong> Open Data Pemkab Tanah Bumbu / Dinkes Tanah Bumbu (2021–2025). Perbedaan angka HIV Tanah Bumbu versi provinsi (48 kasus baru 2025) dan data sektoral kabupaten (57 HIV / 144 AIDS 2025) berasal dari perbedaan cakupan pelaporan (penemuan kasus baru tahun berjalan dibanding pencatatan faskes &amp; rujukan).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Seksi HIV/AIDS (Split Editorial) -->
+        <section id="hiv" class="section-divider">
+            <div class="container">
+                <div class="split-editorial">
+                    <div class="split-sticky">
+                        <h2 data-kids-key="hivHeading">Fakta Lengkap HIV/AIDS</h2>
+                        <p class="section-subtitle" data-kids-key="hivSubtitle">
+                            Memahami cara kerja virus, jalur penularan yang nyata, serta cara pencegahan dan pengobatan ARV adalah langkah pertama untuk melindungi diri sendiri dan orang lain.
+                        </p>
+                    </div>
+
+                    <div class="accordion-list">
+                        <div class="accordion-item">
+                            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="acc-hiv-1">
+                                <span data-kids-key="hivQ1">Apa itu HIV dan AIDS?</span>
+                                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div id="acc-hiv-1" class="accordion-content">
+                                <div class="accordion-body" data-kids-key="hivA1">
                                     <p><strong>HIV (Human Immunodeficiency Virus)</strong> adalah virus yang menyerang sistem kekebalan tubuh, khususnya sel CD4 (sel T), yang membantu tubuh melawan infeksi.</p>
-                                    <p class="mt-2"><strong>AIDS (Acquired Immunodeficiency Syndrome)</strong> adalah kondisi stadium akhir dari infeksi HIV, di mana sistem kekebalan tubuh sudah sangat rusak sehingga rentan terhadap berbagai infeksi oportunistik dan kanker.</p>
-                                    <p class="mt-2">Penting diingat: Seseorang yang terinfeksi HIV tidak otomatis berarti menderita AIDS. Dengan pengobatan yang tepat, banyak orang dengan HIV dapat hidup sehat dan tidak pernah sampai ke tahap AIDS.</p>
+                                    <p><strong>AIDS (Acquired Immunodeficiency Syndrome)</strong> adalah kondisi stadium lanjut dari infeksi HIV ketika sistem kekebalan tubuh sudah sangat melemah sehingga rentan terhadap infeksi oportunistik.</p>
+                                    <p>Seseorang yang terinfeksi HIV tidak otomatis mengalami AIDS. Dengan terapi obat yang teratur, banyak orang dengan HIV dapat hidup sehat, panjang umur, dan produktif.</p>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    
-                    <!-- Item 2 -->
-                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll" style="transition-delay: 200ms;">
-                        <button class="accordion-button w-full flex justify-between items-center text-left px-6 py-4">
-                            <span
-                                class="text-lg font-medium text-gray-800"
-                                data-adult-text="Bagaimana HIV Menular?"
-                                data-kids-text="Gimana 'Virus Gamer' HIV Ini Bisa 'Share Link'?"
-                            >Bagaimana HIV Menular?</span>
-                            <svg class="accordion-icon w-6 h-6 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="p-6 border-t border-gray-200 text-gray-700 space-y-2">
-                                <div
-                                    data-adult-text="HIV hanya menular melalui cairan tubuh tertentu: Darah, Air mani (sperma), Cairan pra-ejakulasi, Cairan rektal, Cairan vagina, Air Susu Ibu (ASI). Penularan utama terjadi melalui: <strong>Hubungan seksual tanpa kondom</strong> dengan orang yang terinfeksi HIV. <strong>Berbagi jarum suntik</strong> atau alat suntik lainnya (sering terkait penggunaan NAPSZA suntik). <strong>Dari ibu ke bayi</strong> selama kehamilan, persalinan, atau menyusui. Transfusi darah yang terkontaminasi (sangat jarang terjadi saat ini)."
-                                    data-kids-text="Virus HIV ini itu pemalu banget! Dia cuma mau 'share link' (menular) lewat cairan-cairan tubuh yang khusus banget, kayak darah, cairan 'rahasia' cowok dan cewek, atau dari ibu ke bayinya. Jadi, HIV itu bukan kayak virus flu yang bisa nyebar dari batuk atau bersin ya! Paling sering menular kalau:
-                                &lt;ul class='list-disc list-inside pl-4 mt-2'&gt;
-                                    &lt;li&gt;Ada 'mabar' (main bareng) hubungan dewasa tanpa pelindung.&lt;/li&gt;
-                                    &lt;li&gt;'Pinjam-pinjaman' jarum suntik buat 'nge-cheat' (pakai narkoba suntik) yang bahaya banget!&lt;/li&gt;
-                                    &lt;li&gt;Dari 'Mama Player' ke 'Baby Player' pas hamil, lahir, atau menyusui (tapi ini bisa dicegah!).&lt;/li&gt;
-                                &lt;/ul&gt;"
-                                >
-                                    <p>HIV hanya menular melalui cairan tubuh tertentu:</p>
-                                    <ul class="list-disc list-inside pl-4">
-                                        <li>Darah</li>
-                                        <li>Air mani (sperma)</li>
-                                        <li>Cairan pra-ejakulasi</li>
-                                        <li>Cairan rektal</li>
-                                        <li>Cairan vagina</li>
-                                        <li>Air Susu Ibu (ASI)</li>
-                                    </ul>
-                                    <p>Penularan utama terjadi melalui:</p>
-                                    <ul class="list-disc list-inside pl-4">
+
+                        <div class="accordion-item">
+                            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="acc-hiv-2">
+                                <span data-kids-key="hivQ2">Bagaimana HIV Menular?</span>
+                                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div id="acc-hiv-2" class="accordion-content">
+                                <div class="accordion-body" data-kids-key="hivA2">
+                                    <p>HIV hanya menular melalui cairan tubuh tertentu: darah, air mani, cairan pra-ejakulasi, cairan rektal, cairan vagina, dan ASI.</p>
+                                    <ul>
                                         <li><strong>Hubungan seksual tanpa kondom</strong> dengan orang yang terinfeksi HIV.</li>
-                                        <li><strong>Berbagi jarum suntik</strong> atau alat suntik lainnya (sering terkait penggunaan NAPSZA suntik).</li>
-                                        <li><strong>Dari ibu ke bayi</strong> selama kehamilan, persalinan, atau menyusui.</li>
-                                        <li>Transfusi darah yang terkontaminasi (sangat jarang terjadi saat ini).</li>
+                                        <li><strong>Berbagi jarum suntik</strong> atau alat suntik tidak steril (sering berkaitan dengan NAPSZA suntik).</li>
+                                        <li><strong>Dari ibu ke bayi</strong> selama kehamilan, persalinan, atau menyusui (dapat dicegah dengan penanganan medis).</li>
+                                        <li>Transfusi darah yang terkontaminasi (sangat jarang terjadi saat ini karena skrining ketat).</li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Item 3 -->
-                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll" style="transition-delay: 300ms;">
-                        <button class="accordion-button w-full flex justify-between items-center text-left px-6 py-4">
-                            <span
-                                class="text-lg font-medium text-gray-800"
-                                data-adult-text="HIV TIDAK Menular Melalui..."
-                                data-kids-text="HIV GAK Bisa 'Share Link' Kalau Cuma..."
-                            >HIV TIDAK Menular Melalui...</span>
-                            <svg class="accordion-icon w-6 h-6 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="p-6 border-t border-gray-200 text-gray-700">
-                                <div
-                                    data-adult-text="Penting untuk meluruskan misinformasi. HIV TIDAK menular melalui: Udara atau air, Gigitan nyamuk atau serangga, Berjabat tangan, berpelukan, atau ciuman pipi, Berbagi toilet, piring, atau alat makan, Keringat atau air liur, Berenang di kolam renang yang sama."
-                                    data-kids-text="Nah, ini dia hal-hal yang bikin kita sering salah paham! HIV itu &lt;strong&gt;NGGAK&lt;/strong&gt; bisa 'share link' (menular) cuma karena:
-                                &lt;ul class='list-disc list-inside pl-4 mt-2'&gt;
-                                    &lt;li&gt;Nafas atau udara yang kita hirup (bukan virus TikTok!).&lt;/li&gt;
-                                    &lt;li&gt;Digigit nyamuk atau serangga (nyamuk bukan 'hacker' yang nyebarin virus!).&lt;/li&gt;
-                                    &lt;li&gt;Toss, pelukan, atau cium pipi (ini kontak biasa, bukan 'transfer data').&lt;/li&gt;
-                                    &lt;li&gt;Pinjam-pinjaman toilet, piring, atau sendok garpu.&lt;/li&gt;
-                                    &lt;li&gt;Keringat atau ludah (kecuali ada luka berdarah ya).&lt;/li&gt;
-                                    &lt;li&gt;Berenang bareng di kolam renang (air kolam bukan 'server' virus).&lt;/li&gt;
-                                &lt;/ul&gt;
-                                Jadi, jangan takut berteman sama orang yang kena HIV ya, mereka juga butuh teman!"
-                                >
-                                    <p>Penting untuk meluruskan misinformasi. HIV <strong>TIDAK</strong> menular melalui:</p>
-                                    <ul class="list-disc list-inside pl-4 space-y-1 mt-2">
-                                        <li>Udara atau air</li>
-                                        <li>Gigitan nyamuk atau serangga</li>
+                        <div class="accordion-item">
+                            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="acc-hiv-3">
+                                <span data-kids-key="hivQ3">HIV TIDAK Menular Melalui...</span>
+                                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div id="acc-hiv-3" class="accordion-content">
+                                <div class="accordion-body" data-kids-key="hivA3">
+                                    <p>Penting meluruskan misinformasi. HIV <strong>TIDAK</strong> menular melalui:</p>
+                                    <ul>
+                                        <li>Udara, batuk, bersin, atau air kolam renang</li>
+                                        <li>Gigitan nyamuk atau serangga lainnya</li>
                                         <li>Berjabat tangan, berpelukan, atau ciuman pipi</li>
-                                        <li>Berbagi toilet, piring, atau alat makan</li>
-                                        <li>Keringat atau air liur</li>
-                                        <li>Berenang di kolam renang yang sama</li>
+                                        <li>Berbagi toilet, piring, gelas, atau alat makan</li>
+                                        <li>Keringat atau air liur biasa</li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    
-                    <!-- Item 4 -->
-                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll" style="transition-delay: 400ms;">
-                        <button class="accordion-button w-full flex justify-between items-center text-left px-6 py-4">
-                            <span
-                                class="text-lg font-medium text-gray-800"
-                                data-adult-text="Pencegahan, Tes, dan Pengobatan"
-                                data-kids-text="'Cheat Code' Biar Gak Kena HIV &amp; Cara 'Ngobatinnya'"
-                            >Pencegahan, Tes, dan Pengobatan</span>
-                            <svg class="accordion-icon w-6 h-6 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                            </svg>
-                        </button>
-                        <div class="accordion-content">
-                            <div class="p-6 border-t border-gray-200 text-gray-700 space-y-3">
-                                <div
-                                    data-adult-text="<strong>Pencegahan (ABCDE):</strong> <strong>A</strong> (Abstinence): Tidak melakukan hubungan seks. <strong>B</strong> (Be Faithful): Saling setia pada satu pasangan. <strong>C</strong> (Condom): Gunakan kondom secara konsisten. <strong>D</strong> (Drug No): Tidak menggunakan NAPSZA, terutama suntik. <strong>E</strong> (Education): Edukasi diri dengan informasi yang benar. <strong>Tes HIV (VCT):</strong> Satu-satunya cara mengetahui status HIV adalah dengan tes. Tes ini bersifat sukarela, rahasia, dan didahului konseling. <strong>Pengobatan (ARV):</strong> Meskipun belum bisa disembuhkan, HIV dapat dikendalikan dengan obat <strong>Antiretroviral (ARV)</strong>. ARV menekan jumlah virus dalam tubuh sehingga sistem kekebalan tubuh pulih dan ODHIV (Orang Dengan HIV) dapat hidup sehat dan produktif."
-                                    data-kids-text="Supaya kita 'level up' terus dan gak kena 'virus gamer' HIV, ini dia 'cheat code' atau caranya:
-                                &lt;ul class='list-none pl-4 space-y-1 mt-2'&gt;
-                                    &lt;li&gt;&lt;strong&gt;A&lt;/strong&gt; (Abstinence): Belum waktunya main 'game' hubungan dewasa.&lt;/li&gt;
-                                    &lt;li&gt;&lt;strong&gt;B&lt;/strong&gt; (Be Faithful): Kalau nanti sudah dewasa dan punya pasangan, setia itu penting banget.&lt;/li&gt;
-                                    &lt;li&gt;&lt;strong&gt;C&lt;/strong&gt; (Condom): Kalau main 'game' hubungan dewasa, pakai 'pelindung' namanya kondom.&lt;/li&gt;
-                                    &lt;li&gt;&lt;strong&gt;D&lt;/strong&gt; (Drug No): Jangan pernah coba-coba 'nge-cheat' pakai NAPSZA atau narkoba, apalagi yang suntik! Bahaya banget dan bisa bikin kena HIV.&lt;/li&gt;
-                                    &lt;li&gt;&lt;strong&gt;E&lt;/strong&gt; (Education): Terus belajar dan cari tahu info yang benar kayak sekarang ini!&lt;/li&gt;
-                                &lt;/ul&gt;
-                                &lt;p class='mt-2'&gt;&lt;strong&gt;Cara Cek Status HIV:&lt;/strong&gt; Satu-satunya cara biar tahu kita kena virus HIV atau enggak itu dengan 'cek status' (tes HIV). Ini kayak ngecek 'profile' di game, tapi yang ini rahasia dan aman kok.&lt;/p&gt;
-                                &lt;p class='mt-2'&gt;&lt;strong&gt;Obat HIV (ARV):&lt;/strong&gt; HIV itu belum ada 'ramuan super' yang bisa nyembuhin, tapi ada 'potion' obat namanya &lt;strong&gt;ARV&lt;/strong&gt;. Kalau diminum rutin, virusnya jadi 'lemah' dan gak bisa nyerang sistem imun kita lagi. Jadi, yang kena HIV bisa tetap 'hidup normal' dan main game sampai tua!&lt;/p&gt;"
-                                >
+
+                        <div class="accordion-item">
+                            <button type="button" class="accordion-button" aria-expanded="false" aria-controls="acc-hiv-4">
+                                <span data-kids-key="hivQ4">Pencegahan, Tes (VCT), dan Pengobatan (ARV)</span>
+                                <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                            <div id="acc-hiv-4" class="accordion-content">
+                                <div class="accordion-body" data-kids-key="hivA4">
                                     <p><strong>Pencegahan (ABCDE):</strong></p>
-                                    <ul class="list-none pl-4 space-y-1">
-                                        <li><strong>A</strong> (Abstinence): Tidak melakukan hubungan seks.</li>
-                                        <li><strong>B</strong> (Be Faithful): Saling setia pada satu pasangan.</li>
-                                        <li><strong>C</strong> (Condom): Gunakan kondom secara konsisten.</li>
-                                        <li><strong>D</strong> (Drug No): Tidak menggunakan NAPSZA, terutama suntik.</li>
-                                        <li><strong>E</strong> (Education): Edukasi diri dengan informasi yang benar.</li>
+                                    <ul>
+                                        <li><strong>A (Abstinence):</strong> Tidak melakukan hubungan seks berisiko.</li>
+                                        <li><strong>B (Be Faithful):</strong> Saling setia pada satu pasangan.</li>
+                                        <li><strong>C (Condom):</strong> Gunakan kondom secara konsisten.</li>
+                                        <li><strong>D (Drug No):</strong> Tidak menggunakan NAPSZA, terutama jarum suntik.</li>
+                                        <li><strong>E (Education):</strong> Edukasi diri dan keluarga dengan informasi yang benar.</li>
                                     </ul>
-                                    <p><strong>Tes HIV (VCT):</strong> Satu-satunya cara mengetahui status HIV adalah dengan tes. Tes ini bersifat sukarela, rahasia, dan didahului konseling.</p>
-                                    <p><strong>Pengobatan (ARV):</strong> Meskipun belum bisa disembuhkan, HIV dapat dikendalikan dengan obat <strong>Antiretroviral (ARV)</strong>. ARV menekan jumlah virus dalam tubuh sehingga sistem kekebalan tubuh pulih dan ODHIV (Orang Dengan HIV) dapat hidup sehat dan produktif.</p>
+                                    <p><strong>Tes HIV (VCT):</strong> Satu-satunya cara memastikan status HIV adalah melalui tes sukarela yang bersifat rahasia dan disertai konseling.</p>
+                                    <p><strong>Pengobatan (ARV):</strong> Obat Antiretroviral (ARV) menekan jumlah virus hingga tidak terdeteksi, memulihkan daya tahan tubuh, dan menjaga kualitas hidup ODHIV.</p>
                                 </div>
                             </div>
                         </div>
@@ -410,294 +402,160 @@
             </div>
         </section>
 
-        <!-- 3. Seksi NAPSZA -->
-        <section id="napsza" class="py-16 sm:py-24">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center animate-on-scroll">
-                    <h2
-                        class="text-3xl sm:text-4xl font-extrabold text-gray-900"
-                        data-adult-text="Mengenal Bahaya NAPSZA"
-                        data-kids-text="Waspada 'Item Bug' NAPSZA (Narkoba)!"
-                    >
-                        Mengenal Bahaya <span class="text-indigo-600">NAPSZA</span>
-                    </h2>
-                    <p
-                        class="mt-4 max-w-2xl mx-auto text-lg text-gray-600"
-                        data-adult-text="NAPSZA (Narkotika, Psikotropika, dan Zat Adiktif lainnya) dapat merusak masa depan."
-                        data-kids-text="NAPSZA itu kayak 'item bug' atau 'cheat' terlarang di game yang bisa bikin karakter kita rusak parah dan gak bisa main lagi. Jauhi ya!"
-                    >
-                        NAPSZA (Narkotika, Psikotropika, dan Zat Adiktif lainnya) dapat merusak masa depan.
+        <!-- 4. Seksi NAPSZA (Asymmetric 1 Lead + 2 Supporting + Accordions) -->
+        <section id="napsza" class="section-divider">
+            <div class="container">
+                <div class="section-header">
+                    <h2 data-kids-key="napszaHeading">Mengenal Bahaya NAPSZA</h2>
+                    <p class="section-subtitle" data-kids-key="napszaSubtitle">
+                        NAPSZA (Narkotika, Psikotropika, dan Zat Adiktif lainnya) memengaruhi sistem saraf pusat, merusak kesehatan fisik dan mental, serta berkaitan erat dengan risiko penularan HIV.
                     </p>
                 </div>
-                
-<!-- Grid Card untuk Jenis NAPSZA -->
-<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-    <!-- Card 1: Narkotika -->
-    <div class="bg-gray-50 rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300 animate-on-scroll" style="transition-delay: 100ms;">
-        <div class="p-6">
-            <h3
-                class="text-xl font-bold text-indigo-700"
-                data-adult-text="Narkotika"
-                data-kids-text="Narkotika (Si 'Poison Potion')"
-            >Narkotika</h3>
-            <p
-                class="mt-2 text-gray-600"
-                data-adult-text="Zat atau obat yang berasal dari tanaman atau bukan, yang dapat menyebabkan penurunan atau perubahan kesadaran, hilangnya rasa, mengurangi sampai menghilangkan rasa nyeri, dan dapat menimbulkan ketergantungan."
-                data-kids-text="Ini kayak 'potion beracun' yang bikin kita mabuk, gak sadar diri, dan jadi sering sakit. Kalau sudah coba, susah banget lepasnya, kayak 'game' yang bikin ketagihan!"
-            >
-                Zat atau obat yang berasal dari tanaman atau bukan, yang dapat menyebabkan penurunan atau perubahan kesadaran, hilangnya rasa, mengurangi sampai menghilangkan rasa nyeri, dan dapat menimbulkan ketergantungan.
-            </p>
-            <p
-                class="mt-2 text-sm font-medium text-gray-500"
-                data-adult-text="Contoh: Heroin, Kokain, Ganja."
-                data-kids-text="Contoh: Heroin, Kokain, Ganja."
-            >
-                Contoh: Heroin, Kokain, Ganja.
-            </p>
 
-            <!-- Gambar mini contoh narkotika -->
-            <div class="mt-4 grid grid-cols-3 gap-3 text-center">
-                <!-- Heroin (ikon ampul / suntikan sederhana) -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <!-- badan ampul -->
-                            <rect x="8" y="5" width="8" height="10" rx="2" ry="2"></rect>
-                            <!-- leher ampul -->
-                            <rect x="10" y="3" width="4" height="2" rx="1" ry="1"></rect>
-                            <!-- cairan -->
-                            <path d="M9 11h6"></path>
-                        </svg>
-                    </div>
-                    <span class="mt-1 text-xs font-semibold text-gray-700">Heroin</span>
+                <div class="napsza-layout">
+                    <!-- Featured Lead: Narkotika -->
+                    <article class="napsza-card napsza-lead">
+                        <div>
+                            <h3 data-kids-key="napszaCard1Title">Narkotika</h3>
+                            <p class="muted" style="margin-top: 8px;" data-kids-key="napszaCard1Body">
+                                Zat atau obat dari tanaman maupun sintetis yang menurunkan atau mengubah kesadaran, menghilangkan rasa nyeri, dan menimbulkan ketergantungan berat.
+                            </p>
+                            <p class="napsza-examples">Contoh: Heroin, Kokain, Ganja</p>
+                        </div>
+                        <div class="napsza-icon-row">
+                            <div class="napsza-mini">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="8" y="5" width="8" height="10" rx="2"></rect>
+                                    <rect x="10" y="3" width="4" height="2" rx="1"></rect>
+                                    <path d="M9 11h6"></path>
+                                </svg>
+                                <span>Heroin</span>
+                            </div>
+                            <div class="napsza-mini">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="12 3 5 9 9 21 15 21 19 9 12 3"></polygon>
+                                    <path d="M12 3v18"></path>
+                                </svg>
+                                <span>Kokain</span>
+                            </div>
+                            <div class="napsza-mini">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3c-.5 1.5-1.5 3-3 4.5"></path>
+                                    <path d="M12 3c.5 1.5 1.5 3 3 4.5"></path>
+                                    <path d="M9 8c-1.5.5-2.7 1.4-3.5 2.5"></path>
+                                    <path d="M15 8c1.5.5 2.7 1.4 3.5 2.5"></path>
+                                    <path d="M11 8.5c-.5 1-1 2.5-1 4.5l2 5 2-5c0-2-.5-3.5-1-4.5"></path>
+                                </svg>
+                                <span>Ganja</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Supporting 1: Psikotropika -->
+                    <article class="napsza-card">
+                        <h3 data-kids-key="napszaCard2Title">Psikotropika</h3>
+                        <p class="muted" style="margin-top: 8px;" data-kids-key="napszaCard2Body">
+                            Zat psikoaktif yang bekerja pada susunan saraf pusat dan mengubah aktivitas mental, suasana hati, serta perilaku secara drastis.
+                        </p>
+                        <p class="napsza-examples">Contoh: Ekstasi, Sabu, Obat penenang</p>
+                        <div class="napsza-icon-row">
+                            <div class="napsza-mini">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="6"></circle>
+                                    <path d="M9 12h6"></path>
+                                </svg>
+                                <span>Ekstasi</span>
+                            </div>
+                            <div class="napsza-mini">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <polygon points="12 4 7 9 9 18 15 18 17 9 12 4"></polygon>
+                                    <path d="M7 9l5 3 5-3"></path>
+                                </svg>
+                                <span>Sabu</span>
+                            </div>
+                            <div class="napsza-mini">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="6" y="8" width="12" height="8" rx="3"></rect>
+                                    <path d="M12 8v8"></path>
+                                </svg>
+                                <span>Penenang</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Supporting 2: Zat Adiktif Lainnya -->
+                    <article class="napsza-card">
+                        <h3 data-kids-key="napszaCard3Title">Zat Adiktif Lainnya</h3>
+                        <p class="muted" style="margin-top: 8px;" data-kids-key="napszaCard3Body">
+                            Bahan lain yang memicu ketergantungan fisik maupun psikologis, termasuk kewaspadaan cairan vape narkotika baru (NPS/etomidate) yang ditindak di Kalsel.
+                        </p>
+                        <p class="napsza-examples">Contoh: Alkohol, Rokok, Kafein, Vape NPS</p>
+                        <div class="napsza-icon-row">
+                            <div class="napsza-mini">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="9" y="7" width="6" height="11" rx="2"></rect>
+                                    <rect x="10" y="3" width="4" height="4" rx="1"></rect>
+                                    <path d="M10 12h4"></path>
+                                </svg>
+                                <span>Alkohol</span>
+                            </div>
+                            <div class="napsza-mini">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="6" y="14" width="8" height="2" rx="0.5"></rect>
+                                    <rect x="14" y="14" width="4" height="2" rx="0.5"></rect>
+                                    <path d="M17 10c1 1 1 2 0 3"></path>
+                                </svg>
+                                <span>Rokok</span>
+                            </div>
+                            <div class="napsza-mini">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="6" y="10" width="8" height="5" rx="1.5"></rect>
+                                    <path d="M14 11h2a2 2 0 0 1 0 3h-2"></path>
+                                </svg>
+                                <span>Kafein</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
 
-                <!-- Kokain (ikon kristal) -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="12 3 5 9 9 21 15 21 19 9 12 3"></polygon>
-                            <path d="M12 3v18"></path>
-                        </svg>
-                    </div>
-                    <span class="mt-1 text-xs font-semibold text-gray-700">Kokain</span>
-                </div>
-
-                <!-- Ganja (ikon daun sederhana) -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 3c-.5 1.5-1.5 3-3 4.5"></path>
-                            <path d="M12 3c.5 1.5 1.5 3 3 4.5"></path>
-                            <path d="M9 8c-1.5.5-2.7 1.4-3.5 2.5"></path>
-                            <path d="M15 8c1.5.5 2.7 1.4 3.5 2.5"></path>
-                            <path d="M11 8.5c-.5 1-1 2.5-1 4.5l2 5 2-5c0-2-.5-3.5-1-4.5"></path>
-                        </svg>
-                    </div>
-                    <span class="mt-1 text-xs font-semibold text-gray-700">Ganja</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Card 2: Psikotropika -->
-    <div class="bg-gray-50 rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300 animate-on-scroll" style="transition-delay: 200ms;">
-        <div class="p-6">
-            <h3
-                class="text-xl font-bold text-indigo-700"
-                data-adult-text="Psikotropika"
-                data-kids-text="Psikotropika (Si 'Mind Control Item')"
-            >Psikotropika</h3>
-            <p
-                class="mt-2 text-gray-600"
-                data-adult-text="Zat atau obat, baik alamiah maupun sintetis, yang berkhasiat psikoaktif melalui pengaruh selektif pada susunan saraf pusat yang menyebabkan perubahan khas pada aktivitas mental dan perilaku."
-                data-kids-text="Ini kayak 'item' yang bisa bikin otak kita jadi aneh, pikiran jadi kacau, dan kelakuan kita bisa berubah drastis. Bahaya banget buat masa depan kita!"
-            >
-                Zat atau obat, baik alamiah maupun sintetis, yang berkhasiat psikoaktif melalui pengaruh selektif pada susunan saraf pusat yang menyebabkan perubahan khas pada aktivitas mental dan perilaku.
-            </p>
-            <p
-                class="mt-2 text-sm font-medium text-gray-500"
-                data-adult-text="Contoh: Ekstasi, Sabu, Obat penenang."
-                data-kids-text="Contoh: Ekstasi, Sabu, Obat penenang."
-            >
-                Contoh: Ekstasi, Sabu, Obat penenang.
-            </p>
-
-            <!-- Gambar mini contoh psikotropika -->
-            <div class="mt-4 grid grid-cols-3 gap-3 text-center">
-                <!-- Ekstasi (tablet bundar dengan garis tengah) -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-purple-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="6"></circle>
-                            <path d="M9 12h6"></path>
-                        </svg>
-                    </div>
-                    <span class="mt-1 text-xs font-semibold text-gray-700">Ekstasi</span>
-                </div>
-
-                <!-- Sabu (kristal kecil) -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-cyan-50 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-cyan-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="12 4 7 9 9 18 15 18 17 9 12 4"></polygon>
-                            <path d="M7 9l5 3 5-3"></path>
-                        </svg>
-                    </div>
-                    <span class="mt-1 text-xs font-semibold text-gray-700">Sabu</span>
-                </div>
-
-                <!-- Obat penenang (strip kapsul) -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-yellow-50 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-yellow-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="6" y="8" width="12" height="8" rx="3" ry="3"></rect>
-                            <path d="M12 8v8"></path>
-                        </svg>
-                    </div>
-                    <span class="mt-1 text-xs font-semibold text-gray-700">Obat penenang</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Card 3: Zat Adiktif Lainnya -->
-    <div class="bg-gray-50 rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-2 transition duration-300 animate-on-scroll" style="transition-delay: 300ms;">
-        <div class="p-6">
-            <h3
-                class="text-xl font-bold text-indigo-700"
-                data-adult-text="Zat Adiktif Lainnya"
-                data-kids-text="Zat Adiktif Lainnya (Bukan 'Power Up' Sehat!)"
-            >Zat Adiktif Lainnya</h3>
-            <p
-                class="mt-2 text-gray-600"
-                data-adult-text="Bahan atau zat lain (selain narkotika dan psikotropika) yang penggunaannya dapat menimbulkan ketergantungan fisik atau psikologis. Seringkali tidak diatur dalam UU Narkotika/Psikotropika."
-                data-kids-text="Ini kayak 'item' lain yang bikin kita ketagihan banget, meskipun kadang gak sebahaya narkotika dan psikotropika. Contohnya kayak rokok atau minuman beralkohol. Awalnya cuma coba, tapi nanti jadi susah berhenti. Gak ada untungnya buat 'level up'!"
-            >
-                Bahan atau zat lain (selain narkotika dan psikotropika) yang penggunaannya dapat menimbulkan ketergantungan fisik atau psikologis. Seringkali tidak diatur dalam UU Narkotika/Psikotropika.
-            </p>
-            <p
-                class="mt-2 text-sm font-medium text-gray-500"
-                data-adult-text="Contoh: Alkohol, Nikotin (Rokok), Kafein."
-                data-kids-text="Contoh: Alkohol, Nikotin (Rokok), Kafein."
-            >
-                Contoh: Alkohol, Nikotin (Rokok), Kafein.
-            </p>
-
-            <!-- Gambar mini contoh zat adiktif lainnya -->
-            <div class="mt-4 grid grid-cols-3 gap-3 text-center">
-                <!-- Alkohol (botol) -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="9" y="7" width="6" height="11" rx="2" ry="2"></rect>
-                            <rect x="10" y="3" width="4" height="4" rx="1" ry="1"></rect>
-                            <path d="M10 12h4"></path>
-                        </svg>
-                    </div>
-                    <span class="mt-1 text-xs font-semibold text-gray-700">Alkohol</span>
-                </div>
-
-                <!-- Rokok (batang + asap) -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="6" y="14" width="8" height="2" rx="0.5" ry="0.5"></rect>
-                            <rect x="14" y="14" width="4" height="2" rx="0.5" ry="0.5"></rect>
-                            <path d="M17 10c1 1 1 2 0 3"></path>
-                            <path d="M15 9c.8 .8 .8 1.6 0 2.4"></path>
-                        </svg>
-                    </div>
-                    <span class="mt-1 text-xs font-semibold text-gray-700">Rokok</span>
-                </div>
-
-                <!-- Kafein (cangkir) -->
-                <div class="flex flex-col items-center">
-                    <div class="w-10 h-10 rounded-full bg-orange-50 flex items-center justify-center">
-                        <svg class="w-5 h-5 text-orange-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="6" y="10" width="8" height="5" rx="1.5" ry="1.5"></rect>
-                            <path d="M14 11h2a2 2 0 0 1 0 3h-2"></path>
-                            <path d="M9 8c0-.5.3-.8.5-1 .3-.3.5-.5.5-1"></path>
-                            <path d="M11 8c0-.5.3-.8.5-1 .3-.3.5-.5.5-1"></path>
-                        </svg>
-                    </div>
-                    <span class="mt-1 text-xs font-semibold text-gray-700">Kafein</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-                <!-- Accordion untuk Info NAPSZA -->
-                <div class="mt-12 max-w-3xl mx-auto space-y-4">
-                    <!-- Item 5 -->
-                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll" style="transition-delay: 400ms;">
-                        <button class="accordion-button w-full flex justify-between items-center text-left px-6 py-4">
-                            <span
-                                class="text-lg font-medium text-gray-800"
-                                data-adult-text="Dampak &amp; Bahaya Penyalahgunaan"
-                                data-kids-text="'Damage' &amp; Bahaya Pakai NAPSZA"
-                            >Dampak &amp; Bahaya Penyalahgunaan</span>
-                            <svg class="accordion-icon w-6 h-6 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                <!-- Accordion Dampak & Rehabilitasi -->
+                <div class="accordion-list">
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-button" aria-expanded="false" aria-controls="acc-napsza-1">
+                            <span data-kids-key="napszaQ1">Dampak &amp; Bahaya Penyalahgunaan</span>
+                            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
                             </svg>
                         </button>
-                        <div class="accordion-content">
-                            <div class="p-6 border-t border-gray-200 text-gray-700 space-y-3">
-                                <div
-                                    data-adult-text="Penyalahgunaan NAPSZA berdampak buruk pada: <strong>Kesehatan Fisik:</strong> Kerusakan organ (hati, otak, jantung), overdosis, kematian, dan risiko tertular HIV/Hepatitis C (akibat berbagi jarum suntik). <strong>Kesehatan Mental:</strong> Depresi, kecemasan, psikosis, paranoia, perubahan kepribadian. <strong>Sosial &amp; Ekonomi:</strong> Hubungan keluarga rusak, kehilangan pekerjaan, masalah keuangan, kriminalitas. <strong>Hukum:</strong> Terjerat masalah hukum pidana."
-                                    data-kids-text="Kalau pakai NAPSZA, ini dia 'damage' atau kerugian yang bisa kita alami:
-                                &lt;ul class='list-disc list-inside pl-4 mt-2'&gt;
-                                    &lt;li&gt;&lt;strong&gt;HP (Health Point) Jadi Rusak:&lt;/strong&gt; Organ tubuh kita (hati, otak, jantung) bisa rusak, bahkan bisa 'game over' (meninggal) karena overdosis. Dan kalau pinjam-pinjaman jarum suntik, bisa kena HIV juga!&lt;/li&gt;
-                                    &lt;li&gt;&lt;strong&gt;Pikiran Kacau:&lt;/strong&gt; Bisa jadi sedih terus, gampang cemas, atau jadi gak percaya sama orang.&lt;/li&gt;
-                                    &lt;li&gt;&lt;strong&gt;Hidup Sosial Hancur:&lt;/strong&gt; Keluarga jadi marah, teman-teman menjauh, dan uang juga bisa habis buat beli NAPSZA.&lt;/li&gt;
-                                    &lt;li&gt;&lt;strong&gt;Kena Banned (Hukum):&lt;/strong&gt; Bisa berurusan sama polisi dan dipenjara. Siapa mau, coba?&lt;/li&gt;
-                                &lt;/ul&gt;"
-                                >
-                                    <p>Penyalahgunaan NAPSZA berdampak buruk pada:</p>
-                                    <ul class="list-disc list-inside pl-4">
-                                        <li><strong>Kesehatan Fisik:</strong> Kerusakan organ (hati, otak, jantung), overdosis, kematian, dan risiko tertular HIV/Hepatitis C (akibat berbagi jarum suntik).</li>
-                                        <li><strong>Kesehatan Mental:</strong> Depresi, kecemasan, psikosis, paranoia, perubahan kepribadian.</li>
-                                        <li><strong>Sosial &amp; Ekonomi:</strong> Hubungan keluarga rusak, kehilangan pekerjaan, masalah keuangan, kriminalitas.</li>
-                                        <li><strong>Hukum:</strong> Terjerat masalah hukum pidana.</li>
-                                    </ul>
-                                </div>
+                        <div id="acc-napsza-1" class="accordion-content">
+                            <div class="accordion-body" data-kids-key="napszaA1">
+                                <p>Penyalahgunaan NAPSZA berdampak serius pada empat sisi kehidupan:</p>
+                                <ul>
+                                    <li><strong>Kesehatan Fisik:</strong> Kerusakan organ (hati, otak, jantung), overdosis, serta risiko tertular HIV/Hepatitis C melalui jarum suntik bergantian.</li>
+                                    <li><strong>Kesehatan Mental:</strong> Depresi, kecemasan berat, psikosis, paranoia, dan perubahan kepribadian.</li>
+                                    <li><strong>Sosial &amp; Ekonomi:</strong> Konflik keluarga, kehilangan pekerjaan atau pendidikan, dan masalah keuangan.</li>
+                                    <li><strong>Hukum:</strong> Terjerat sanksi pidana sesuai perundang-undangan narkotika.</li>
+                                </ul>
                             </div>
                         </div>
                     </div>
-                    
-                    <!-- Item 6 -->
-                    <div class="accordion-item bg-white rounded-lg shadow-md overflow-hidden animate-on-scroll" style="transition-delay: 500ms;">
-                        <button class="accordion-button w-full flex justify-between items-center text-left px-6 py-4">
-                            <span
-                                class="text-lg font-medium text-gray-800"
-                                data-adult-text="Pemulihan &amp; Rehabilitasi"
-                                data-kids-text="Cara 'Ngedit Kembali' Hidup Kita (Rehabilitasi)"
-                            >Pemulihan &amp; Rehabilitasi</span>
-                            <svg class="accordion-icon w-6 h-6 text-blue-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+
+                    <div class="accordion-item">
+                        <button type="button" class="accordion-button" aria-expanded="false" aria-controls="acc-napsza-2">
+                            <span data-kids-key="napszaQ2">Pemulihan &amp; Rehabilitasi</span>
+                            <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
                             </svg>
                         </button>
-                        <div class="accordion-content">
-                            <div class="p-6 border-t border-gray-200 text-gray-700">
-                                <div
-                                    data-adult-text="Kecanduan adalah penyakit kronis yang dapat dipulihkan. Pemulihan adalah proses jangka panjang yang mungkin membutuhkan: <strong>Detoksifikasi:</strong> Proses mengeluarkan zat dari tubuh di bawah pengawasan medis. <strong>Rehabilitasi:</strong> Program (rawat inap atau jalan) yang mencakup terapi, konseling, dan edukasi untuk mengubah perilaku. <strong>Dukungan Kelompok:</strong> Berbagi pengalaman dengan orang lain yang memiliki masalah serupa (misal: Narcotics Anonymous). Mencari bantuan adalah tanda kekuatan, bukan kelemahan."
-                                    data-kids-text="Kalau ada teman atau keluarga yang sudah terlanjur pakai NAPSZA, jangan dimusuhi ya! Mereka bisa 'ngedit kembali' hidup mereka. Caranya:
-                                &lt;ul class='list-disc list-inside pl-4 mt-2'&gt;
-                                    &lt;li&gt;&lt;strong&gt;Detoks (Bersih-bersih Tubuh):&lt;/strong&gt; Ini kayak 'reset' ulang tubuh kita di rumah sakit biar bersih dari zat-zat jahat.&lt;/li&gt;
-                                    &lt;li&gt;&lt;strong&gt;Rehabilitasi (Sekolah Hidup Baru):&lt;/strong&gt; Di sini kita diajarin cara hidup sehat, ngobrol sama psikolog, dan belajar biar gak balik lagi ke NAPSZA.&lt;/li&gt;
-                                    &lt;li&gt;&lt;strong&gt;Grup Dukungan (Tim Solid):&lt;/strong&gt; Gabung sama teman-teman lain yang punya masalah sama, jadi bisa saling nguatin dan kasih semangat.&lt;/li&gt;
-                                &lt;/ul&gt;
-                                Inget, minta bantuan itu bukan berarti lemah, tapi itu berarti kamu 'player' yang kuat dan berani 'level up' lagi!"
-                                >
-                                    <p>Kecanduan adalah penyakit kronis yang dapat dipulihkan. Pemulihan adalah proses jangka panjang yang mungkin membutuhkan:</p>
-                                    <ul class="list-disc list-inside pl-4 mt-2">
-                                        <li><strong>Detoksifikasi:</strong> Proses mengeluarkan zat dari tubuh di bawah pengawasan medis.</li>
-                                        <li><strong>Rehabilitasi:</strong> Program (rawat inap atau jalan) yang mencakup terapi, konseling, dan edukasi untuk mengubah perilaku.</li>
-                                        <li><strong>Dukungan Kelompok:</strong> Berbagi pengalaman dengan orang lain yang memiliki masalah serupa (misal: Narcotics Anonymous).</li>
-                                    </ul>
-                                    <p class="mt-2">Mencari bantuan adalah tanda kekuatan, bukan kelemahan.</p>
-                                </div>
+                        <div id="acc-napsza-2" class="accordion-content">
+                            <div class="accordion-body" data-kids-key="napszaA2">
+                                <p>Kecanduan adalah kondisi kesehatan kronis yang dapat dipulihkan melalui proses pendampingan:</p>
+                                <ul>
+                                    <li><strong>Detoksifikasi:</strong> Mengeluarkan zat dari tubuh di bawah pengawasan tenaga medis.</li>
+                                    <li><strong>Rehabilitasi:</strong> Layanan rawat jalan atau rawat inap berisi konseling, terapi perilaku, dan pendampingan keluarga.</li>
+                                    <li><strong>Dukungan Kelompok:</strong> Komunitas pemulihan sebaya yang saling menguatkan tanpa menghakimi.</li>
+                                </ul>
+                                <p>Mencari bantuan adalah tanda keberanian, bukan kelemahan.</p>
                             </div>
                         </div>
                     </div>
@@ -705,291 +563,122 @@
             </div>
         </section>
 
-        <!-- 4. Seksi Keterkaitan & Bantuan -->
-        <section id="bantuan" class="py-16 sm:py-24">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                <!-- Box Keterkaitan -->
-                <div class="bg-blue-100 border-l-4 border-blue-500 p-6 rounded-lg shadow-lg animate-on-scroll">
-                    <h3
-                        class="text-2xl font-bold text-blue-900"
-                        data-adult-text="Keterkaitan HIV &amp; NAPSZA"
-                        data-kids-text="Hubungan Antara 'Virus Gamer' HIV &amp; 'Item Bug' NAPSZA"
-                    >
-                        Keterkaitan HIV &amp; NAPSZA
-                    </h3>
-                    <p
-                        class="mt-2 text-blue-800"
-                        data-adult-text="Penggunaan NAPSZA, khususnya melalui jarum suntik yang digunakan bersama, merupakan salah satu faktor risiko tertinggi penularan HIV. Selain itu, penggunaan zat dapat menurunkan kesadaran sehingga meningkatkan risiko perilaku seksual tidak aman (tanpa kondom)."
-                        data-kids-text="Nah, ini penting banget! Kalau ada yang pakai 'item bug' NAPSZA, apalagi yang pakai suntik terus jarumnya pinjam-pinjaman, itu bisa jadi 'jalan tol' buat 'virus gamer' HIV nyebar ke tubuh lain. Selain itu, kalau pikiran kita kacau karena NAPSZA, kita jadi gampang lupa sama 'pelindung' (kondom) saat 'mabar' hubungan dewasa, yang juga bikin HIV makin gampang nular."
-                    >
-                        Penggunaan NAPSZA, khususnya melalui jarum suntik yang digunakan bersama, merupakan salah satu faktor risiko tertinggi penularan HIV. Selain itu, penggunaan zat dapat menurunkan kesadaran sehingga meningkatkan risiko perilaku seksual tidak aman (tanpa kondom).
+        <!-- 5. Seksi Keterkaitan, Anti-Stigma & Cari Bantuan -->
+        <section id="bantuan" class="section-divider">
+            <div class="container">
+                <div class="callout-band">
+                    <h3 data-kids-key="linkTitle">Keterkaitan HIV &amp; NAPSZA</h3>
+                    <p data-kids-key="linkBody">
+                        Penggunaan NAPSZA suntik secara bergantian merupakan salah satu jalur risiko tertinggi penularan HIV. Selain itu, zat psikoaktif menurunkan kesadaran dan kewaspadaan sehingga meningkatkan risiko perilaku seksual tidak aman.
                     </p>
                 </div>
 
-                <!-- Kolom Edukasi: Lawan Stigma, Dukung Teman -->
-                <div class="mt-10 bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-8 animate-on-scroll" style="transition-delay: 150ms;">
-                    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
-                        <div class="md:w-1/2">
-                            <h3 class="text-2xl font-bold text-gray-900">
-                                Lawan Stigma, Dukung Teman
-                            </h3>
-                            <p class="mt-3 text-gray-700">
-                                Orang dengan HIV atau yang sedang berjuang lepas dari NAPSZA bukanlah musuh. Mereka adalah teman, saudara, dan keluarga kita yang lagi butuh dukungan, bukan dijauhi atau dipermalukan.
-                            </p>
-                            <p class="mt-2 text-gray-700">
-                                Cara kita bersikap bisa jadi bedanya antara seseorang merasa hancur atau merasa masih punya harapan.
-                            </p>
-                        </div>
-
-                        <div class="md:w-1/2 space-y-4">
-                            <!-- Poin 1 -->
-                            <div class="flex items-start gap-3">
-                                <div class="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-green-100">
-                                    <svg class="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="font-semibold text-gray-900">Dengarkan tanpa menghakimi</p>
-                                    <p class="text-sm text-gray-600">
-                                        Biarkan mereka bercerita. Kita nggak perlu langsung kasih ceramah, cukup jadi telinga yang mau mendengar.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Poin 2 -->
-                            <div class="flex items-start gap-3">
-                                <div class="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-blue-100">
-                                    <svg class="w-4 h-4 text-blue-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 4L4 8v4c0 5 3.6 9 8 9s8-4 8-9V8l-8-4z" />
-                                        <path d="M9 12l2 2 4-4" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="font-semibold text-gray-900">Jaga rahasia</p>
-                                    <p class="text-sm text-gray-600">
-                                        Status HIV atau riwayat penggunaan NAPSZA adalah hal pribadi. Jangan sebarkan ke siapa pun tanpa izin mereka.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Poin 3 -->
-                            <div class="flex items-start gap-3">
-                                <div class="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-amber-100">
-                                    <svg class="w-4 h-4 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <circle cx="12" cy="12" r="9" />
-                                        <path d="M10 10h4v6" />
-                                        <path d="M10 16h4" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="font-semibold text-gray-900">Pilih kata yang tidak menyakiti</p>
-                                    <p class="text-sm text-gray-600">
-                                        Hindari kata-kata seperti “nakal”, “kotor”, atau “aib keluarga”. Gunakan bahasa yang menghargai martabat mereka.
-                                    </p>
-                                </div>
-                            </div>
-
-                            <!-- Poin 4 -->
-                            <div class="flex items-start gap-3">
-                                <div class="mt-1 flex h-8 w-8 items-center justify-center rounded-full bg-purple-100">
-                                    <svg class="w-4 h-4 text-purple-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M5 12h4l2-3 2 6 2-3h4" />
-                                        <circle cx="5" cy="12" r="1" />
-                                        <circle cx="19" cy="12" r="1" />
-                                    </svg>
-                                </div>
-                                <div>
-                                    <p class="font-semibold text-gray-900">Ajak cari bantuan, bukan memaksa</p>
-                                    <p class="text-sm text-gray-600">
-                                        Tawarkan info layanan kesehatan, konseling, atau rehabilitasi. Tapi tetap hormati keputusan dan tempo mereka.
-                                    </p>
-                                </div>
-                            </div>
+                <!-- Anti-Stigma -->
+                <div class="stigma-grid">
+                    <div>
+                        <h2 data-kids-key="stigmaTitle">Lawan Stigma, Dukung Teman</h2>
+                        <div class="section-subtitle" data-kids-key="stigmaIntro">
+                            <p>Orang dengan HIV atau yang sedang berjuang pulih dari NAPSZA bukanlah musuh. Mereka adalah teman, tetangga, dan keluarga yang membutuhkan dukungan agar berani mengakses pengobatan.</p>
+                            <p style="margin-top: 12px;">Cara kita bersikap bisa menjadi penentu apakah seseorang merasa aman untuk berobat atau memilih menyembunyikan kondisinya.</p>
                         </div>
                     </div>
+
+                    <ol class="stigma-list">
+                        <li class="stigma-item">
+                            <span class="stigma-num">01</span>
+                            <div>
+                                <div class="stigma-item-title" data-kids-key="stigmaP1Title">Dengarkan tanpa menghakimi</div>
+                                <p class="stigma-item-desc" data-kids-key="stigmaP1Body">Beri ruang untuk bercerita. Kita tidak perlu langsung menggurui, cukup hadir sebagai pendengar yang aman.</p>
+                            </div>
+                        </li>
+                        <li class="stigma-item">
+                            <span class="stigma-num">02</span>
+                            <div>
+                                <div class="stigma-item-title" data-kids-key="stigmaP2Title">Jaga kerahasiaan</div>
+                                <p class="stigma-item-desc" data-kids-key="stigmaP2Body">Status HIV atau riwayat NAPSZA adalah informasi medis pribadi. Jangan sebarkan kepada siapa pun tanpa izin.</p>
+                            </div>
+                        </li>
+                        <li class="stigma-item">
+                            <span class="stigma-num">03</span>
+                            <div>
+                                <div class="stigma-item-title" data-kids-key="stigmaP3Title">Pilih kata yang menghargai</div>
+                                <p class="stigma-item-desc" data-kids-key="stigmaP3Body">Hindari label yang menyakiti seperti "kotor" atau "aib". Gunakan bahasa yang menjaga martabat sesama.</p>
+                            </div>
+                        </li>
+                        <li class="stigma-item">
+                            <span class="stigma-num">04</span>
+                            <div>
+                                <div class="stigma-item-title" data-kids-key="stigmaP4Title">Ajak cari bantuan, bukan memaksa</div>
+                                <p class="stigma-item-desc" data-kids-key="stigmaP4Body">Bagikan informasi Klinik VCT atau layanan rehabilitasi terdekat sambil menghormati kesiapan mereka.</p>
+                            </div>
+                        </li>
+                    </ol>
                 </div>
 
+                <!-- Direktori Bantuan Lokal & Nasional -->
+                <div class="help-directory">
+                    <div class="section-header">
+                        <h2 data-kids-key="helpHeading">Anda Tidak Sendirian</h2>
+                        <p class="section-subtitle" data-kids-key="helpSubtitle">
+                            Layanan resmi yang bersifat rahasia untuk tes HIV (VCT), konseling, dan rehabilitasi NAPSZA di Kusan Hilir, Tanah Bumbu, Kalimantan Selatan, dan tingkat nasional.
+                        </p>
+                    </div>
 
-                <!-- Box Cari Bantuan -->
-                <div class="mt-12 text-center animate-on-scroll" style="transition-delay: 200ms;">
-                    <h2
-                        class="text-3xl sm:text-4xl font-extrabold text-gray-900"
-                        data-adult-text="Anda Tidak Sendirian"
-                        data-kids-text="Kamu Gak Sendirian, Ada Banyak 'Supporter'!"
-                    >
-                        Anda Tidak Sendirian
-                    </h2>
-                    <p
-                        class="mt-4 max-w-2xl mx-auto text-lg text-gray-600"
-                        data-adult-text="Jika Anda atau seseorang yang Anda kenal membutuhkan bantuan terkait HIV, NAPSZA, atau kesehatan mental, jangan ragu untuk menghubungi layanan di bawah ini (contoh):"
-                        data-kids-text="Kalau kamu atau ada teman/keluarga yang butuh bantuan soal HIV, NAPSZA, atau lagi sedih, jangan malu ya! Ada banyak 'supporter' yang siap bantu, kayak ini (contoh):"
-                    >
-                        Jika Anda atau seseorang yang Anda kenal membutuhkan bantuan terkait HIV, NAPSZA, atau kesehatan mental, jangan ragu untuk menghubungi layanan di bawah ini (contoh):
-                    </p>
-                    <div class="mt-8 space-y-4 max-w-lg mx-auto">
-                        <div class="bg-white p-5 rounded-lg shadow-md border border-gray-200">
-                            <h4
-                                class="font-semibold text-lg text-gray-800"
-                                data-adult-text="Layanan Konseling HIV (VCT)"
-                                data-kids-text="Tempat 'Cek Status' HIV (Gratis &amp; Rahasia!)"
-                            >
-                                Layanan Konseling HIV (VCT)
-                            </h4>
-                            <p
-                                class="text-gray-600"
-                                data-adult-text="Kunjungi Puskesmas atau Rumah Sakit terdekat untuk layanan VCT yang rahasia dan profesional."
-                                data-kids-text="Pergi aja ke Puskesmas atau Rumah Sakit terdekat, bilang mau 'cek status' HIV. Nanti dibantu sama kakak-kakak yang baik, dan dijamin rahasia!"
-                            >
-                                Kunjungi Puskesmas atau Rumah Sakit terdekat untuk layanan VCT yang rahasia dan profesional.
+                    <div class="help-grid">
+                        <article class="help-card help-card--local">
+                            <div class="help-tag">Kec. Kusan Hilir (Rujukan)</div>
+                            <h3 data-kids-key="help1Title">RSUD dr. H. Andi Abdurrahman Noor</h3>
+                            <p data-kids-key="help1Body">
+                                Jl. HM. Amin KM. 10 RT. 03, Desa Sepunggur, Kec. Kusan Hilir, Kab. Tanah Bumbu. Menyediakan <strong>Klinik VCT HIV</strong> (rahasia &amp; konseling), <strong>Klinik DOTS</strong>, dan <strong>Klinik Narkoba</strong>.
                             </p>
-                        </div>
-                        <div class="bg-white p-5 rounded-lg shadow-md border border-gray-200">
-                            <h4
-                                class="font-semibold text-lg text-gray-800"
-                                data-adult-text="Badan Narkotika Nasional (BNN)"
-                                data-kids-text="'Basecamp' Bantuan Narkoba (BNN)"
-                            >
-                                Badan Narkotika Nasional (BNN)
-                            </h4>
-                            <p
-                                class="text-gray-600"
-                                data-adult-text="Hubungi (021) 123-4567 atau kunjungi <span class='text-blue-600 font-medium'>bnn.go.id</span> untuk info rehabilitasi."
-                                data-kids-text="Telepon mereka di (021) 123-4567 atau buka website mereka di <span class='text-blue-600 font-medium'>bnn.go.id</span>. Mereka punya program 'pemulihan' yang keren banget!"
-                            >
-                                Hubungi (021) 123-4567 atau kunjungi <span class="text-blue-600 font-medium">bnn.go.id</span> untuk info rehabilitasi.
+                        </article>
+
+                        <article class="help-card">
+                            <div class="help-tag">Layanan Primer</div>
+                            <h3 data-kids-key="help2Title">Puskesmas Kusan Hilir (Pagatan) &amp; Puskesmas Tanah Bumbu</h3>
+                            <p data-kids-key="help2Body">
+                                Kunjungi Puskesmas terdekat untuk skrining awal kesehatan reproduksi, edukasi gratis, serta rujukan resmi tes HIV sukarela (VCT) yang terjamin kerahasiaannya.
                             </p>
-                        </div>
-                        <div class="bg-white p-5 rounded-lg shadow-md border border-gray-200">
-                            <h4
-                                class="font-semibold text-lg text-gray-800"
-                                data-adult-text="Komunitas Pendukung"
-                                data-kids-text="'Guild' atau Komunitas Teman Sehat"
-                            >
-                                Komunitas Pendukung
-                            </h4>
-                            <p
-                                class="text-gray-600"
-                                data-adult-text="Cari komunitas peduli AIDS atau kelompok dukungan sebaya (peer support) di kota Anda."
-                                data-kids-text="Coba cari 'guild' atau komunitas teman-teman peduli HIV atau yang bantu pecandu NAPSZA di kotamu. Mereka siap jadi 'tim' kamu!"
-                            >
-                                Cari komunitas peduli AIDS atau kelompok dukungan sebaya (peer support) di kota Anda.
+                        </article>
+
+                        <article class="help-card">
+                            <div class="help-tag">Rehabilitasi NAPSZA</div>
+                            <h3 data-kids-key="help3Title">BNN Call Center 184 &amp; BNNP Kalimantan Selatan</h3>
+                            <p data-kids-key="help3Body">
+                                Call Center BNN 24 jam: <a href="tel:184" class="inline-link">184</a>. BNNP Kalsel: Jl. Letjen S. Parman No. 36, Banjarmasin, Telp. <a href="tel:05113366071" class="inline-link">(0511) 3366071</a>. Info resmi di <a href="https://bnn.go.id" target="_blank" rel="noopener noreferrer" class="inline-link">bnn.go.id</a> dan <a href="https://bnnprovkalsel.org" target="_blank" rel="noopener noreferrer" class="inline-link">bnnprovkalsel.org</a>.
                             </p>
-                        </div>
+                        </article>
+
+                        <article class="help-card">
+                            <div class="help-tag">Nasional &amp; Komunitas</div>
+                            <h3 data-kids-key="help4Title">Halo Kemenkes 1500-567 &amp; Komunitas Pendukung</h3>
+                            <p data-kids-key="help4Body">
+                                Hubungi <a href="tel:1500567" class="inline-link">1500-567</a> atau kunjungi <a href="https://www.kemkes.go.id" target="_blank" rel="noopener noreferrer" class="inline-link">kemkes.go.id</a>. Anda juga dapat terhubung dengan KPA (Komisi Penanggulangan AIDS) serta kelompok dukungan sebaya di Tanah Bumbu.
+                            </p>
+                        </article>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
- <!-- Seksi Pesan Penutup Tegas -->
-    <section class="bg-white mt-8 py-20 sm:py-28">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="min-h-[40vh] flex items-center justify-center">
-                <p class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-center text-gray-900 tracking-tight leading-tight">
-                    Berani Tahu, Berani Peduli, HIV Bukan Aib.
-                </p>
-            </div>
+    <!-- Pesan Penutup -->
+    <section class="closing-section">
+        <div class="container">
+            <p class="closing-statement" data-kids-key="closingBanner">
+                Berani Tahu, Berani Peduli, HIV Bukan Aib.
+            </p>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="bg-gray-800 text-gray-300">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div class="text-center">
-                <p>&copy; 2025 InfoSehat+. Dibuat untuk tujuan edukasi.</p>
-                <p class="text-sm text-gray-400 mt-1">Informasi di situs ini tidak menggantikan nasihat medis profesional.</p>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-inner">
+                <p>&copy; 2025–2026 InfoSehat+. Dibuat untuk edukasi kesehatan masyarakat Indonesia, Kalimantan Selatan, Kabupaten Tanah Bumbu, dan Kecamatan Kusan Hilir.</p>
+                <p class="footer-disclaimer">Informasi di situs ini bersifat edukatif dan tidak menggantikan konsultasi atau nasihat medis profesional.</p>
             </div>
         </div>
     </footer>
-
-    <!-- JavaScript untuk Animasi dan Mode Anak -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // 1. Logika Accordion
-            const accordionButtons = document.querySelectorAll('.accordion-button');
-            
-            accordionButtons.forEach(button => {
-                button.addEventListener('click', () => {
-                    const content = button.nextElementSibling;
-                    
-                    // Toggle 'active' class pada tombol
-                    button.classList.toggle('active');
-                    
-                    // Tampilkan atau sembunyikan konten
-                    if (content.style.maxHeight) {
-                        content.style.maxHeight = null;
-                    } else {
-                        content.style.maxHeight = content.scrollHeight + 'px';
-                    }
-                });
-            });
-
-            // 2. Logika Animasi Saat Scroll (Intersection Observer)
-            const animatedElements = document.querySelectorAll('.animate-on-scroll');
-            
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries, observer) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add('is-visible');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, {
-                    threshold: 0.1
-                });
-
-                animatedElements.forEach(el => {
-                    observer.observe(el);
-                });
-            } else {
-                animatedElements.forEach(el => {
-                    el.classList.add('is-visible');
-                });
-            }
-
-            // 3. Logika Mode Anak
-            const kidsModeToggle = document.getElementById('kidsModeToggle');
-            const body = document.body;
-            let isKidsMode = false;
-
-            function applyKidsMode(enable) {
-                if (enable) {
-                    body.classList.add('kids-mode');
-                    kidsModeToggle.textContent = 'Mode Dewasa';
-                    kidsModeToggle.classList.remove('bg-blue-100', 'hover:bg-blue-200');
-                    kidsModeToggle.classList.add('bg-pink-100', 'hover:bg-pink-200', 'text-pink-700');
-                } else {
-                    body.classList.remove('kids-mode');
-                    kidsModeToggle.textContent = 'Mode Anak';
-                    kidsModeToggle.classList.remove('bg-pink-100', 'hover:bg-pink-200', 'text-pink-700');
-                    kidsModeToggle.classList.add('bg-blue-100', 'hover:bg-blue-200', 'text-blue-700');
-                }
-
-                // Ganti teks berdasarkan mode
-                document.querySelectorAll('[data-adult-text]').forEach(element => {
-                    if (enable) {
-                        element.innerHTML = element.dataset.kidsText;
-                    } else {
-                        element.innerHTML = element.dataset.adultText;
-                    }
-                });
-            }
-
-            // Cek status mode anak dari localStorage saat halaman dimuat
-            if (localStorage.getItem('isKidsMode') === 'true') {
-                isKidsMode = true;
-                applyKidsMode(true);
-            }
-
-            kidsModeToggle.addEventListener('click', () => {
-                isKidsMode = !isKidsMode;
-                applyKidsMode(isKidsMode);
-                localStorage.setItem('isKidsMode', isKidsMode);
-            });
-        });
-    </script>
-
 </body>
 </html>
